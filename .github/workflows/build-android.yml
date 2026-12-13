@@ -39,7 +39,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Install Capacitor Android
-        run: bun add @capacitor/core @capacitor/cli @capacitor/android
+        run: bun add @capacitor/core @capacitor/cli @capacitor/android @capacitor/haptics
 
       - name: Build web application
         run: bun run build
