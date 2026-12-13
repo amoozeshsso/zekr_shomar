@@ -244,7 +244,7 @@ export default function App() {
     const next: MultiCounterSession = {
       mode: 'setup',
       items: current.items,
-      activeId: nextItems[0]?.id ?? current.activeId,
+      activeId: current.activeId,
     };
     sessionRef.current = next;
     setSession(next);
