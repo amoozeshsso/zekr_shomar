@@ -9,6 +9,7 @@ on:
       - "public/**"
       - "index.html"
       - "package.json"
+      - "bun.lock"
       - "vite.config.ts"
       - "capacitor.config.json"
       - ".github/workflows/build-android.yml"
@@ -23,26 +24,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: package.json
+          bun-version: latest
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
 
       - name: Install project dependencies
-        run: npm install
+        run: bun install --frozen-lockfile
 
-      - name: Install Capacitor
-        run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+      - name: Install Capacitor Android
+        run: bun add @capacitor/core @capacitor/cli @capacitor/android
 
       - name: Build web application
-        run: npm run build
+        run: bun run build
 
       - name: Add Android platform and sync
         run: |
-          npx cap add android
-          npx cap sync android
+          bunx cap add android
+          bunx cap sync android
 
       - name: Build debug APK
         run: |
