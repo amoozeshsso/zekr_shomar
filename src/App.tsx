@@ -313,7 +313,6 @@ export default function App() {
               onTap={handleMainTap}
               onTogglePause={handleTogglePause}
               onRestartActive={handleRestartActive}
-              onRestartAll={handleRestartAll}
               onEditSetup={handleEditSetup}
             />
           )}
