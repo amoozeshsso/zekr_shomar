@@ -155,15 +155,13 @@ export default function App() {
     const nextCompleted = activeItem.completed + 1;
     const isNowComplete = nextRemaining === 0;
 
-    // Trigger vibration directly inside the user tap event handler
-    const didVibrate = vibrationEnabled
-      ? isNowComplete
-        ? triggerCompleteVibration()
-        : triggerTapVibration()
-      : true;
-
-    if (!didVibrate) {
-      setVibrationAvailability('unsupported');
+    // Call native haptics directly from the user's tap event.
+    if (vibrationEnabled) {
+      if (isNowComplete) {
+        void triggerCompleteVibration();
+      } else {
+        void triggerTapVibration();
+      }
     }
 
     const updatedItem: PhraseItem = {
@@ -271,7 +269,7 @@ export default function App() {
       <div className="relative flex min-h-dvh flex-col bg-[#F7F5F0] text-zinc-900 transition-colors duration-200 dark:bg-[#0B1114] dark:text-zinc-100">
         <IslamicPatternBackground />
 
-        <header className="relative z-10 mx-auto flex h-14 w-full max-w-3xl shrink-0 items-center justify-between px-4 sm:px-6">
+        <header className="relative z-10 mx-auto flex h-auto min-h-14 w-full max-w-3xl shrink-0 items-center justify-between bg-[#F7F5F0]/95 px-4 pb-1 pt-[max(env(safe-area-inset-top),24px)] backdrop-blur-sm dark:bg-[#0B1114]/95 sm:px-6">
           <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
             <RubElHizbIcon className="h-6 w-6 shrink-0 text-teal-800 dark:text-amber-400/90" />
             <span className="font-phrase text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
