@@ -84,14 +84,22 @@ export default function App() {
   };
 
   const handleStart = (draftItems: Array<{ id: string; phrase: string; total: number }>) => {
-    const items: PhraseItem[] = draftItems.slice(0, MAX_PHRASES).map((draft) => ({
-      id: draft.id,
-      phrase: draft.phrase,
-      total: draft.total,
-      remaining: draft.total,
-      completed: 0,
-      status: 'running',
-    }));
+    const previousItems = sessionRef.current.items;
+    const items: PhraseItem[] = draftItems.slice(0, MAX_PHRASES).map((draft) => {
+      const previous = previousItems.find((item) => item.id === draft.id);
+      // Keep progress for unchanged phrases; only a newly added or edited phrase starts fresh.
+      if (previous && previous.total === draft.total && previous.phrase === draft.phrase) {
+        return previous;
+      }
+      return {
+        id: draft.id,
+        phrase: draft.phrase,
+        total: draft.total,
+        remaining: draft.total,
+        completed: 0,
+        status: 'running' as const,
+      };
+    });
 
     if (items.length === 0) return;
 
@@ -232,23 +240,10 @@ export default function App() {
 
   const handleEditSetup = () => {
     const current = sessionRef.current;
-    const allCompleted = current.items.every(
-      (item) => item.status === 'completed' || item.remaining === 0,
-    );
-    if (current.mode === 'counting' && !allCompleted) {
-      return;
-    }
-
-    const nextItems = current.items.map((item) => ({
-      ...item,
-      remaining: item.total,
-      completed: 0,
-      status: 'running' as const,
-    }));
-
+    // Editing is always available; progress is preserved when returning to counting.
     const next: MultiCounterSession = {
       mode: 'setup',
-      items: nextItems,
+      items: current.items,
       activeId: nextItems[0]?.id ?? current.activeId,
     };
     sessionRef.current = next;
