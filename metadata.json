@@ -1,0 +1,6 @@
+{
+  "name": "تکرارشمار — شمارنده لمسی با لرزش",
+  "description": "اپلیکیشن موبایلی مینیمال و مدرن برای شمارش معکوس تکرار عبارات دلخواه همراه با بازخورد لرزشی لمسی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
