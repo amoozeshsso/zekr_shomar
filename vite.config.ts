@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'تکرارشمار — ذکرشمار لمسی با لرزش',
-          short_name: 'تکرارشمار',
+          name: 'ذکر شمار — ذکرشمار لمسی با لرزش',
+          short_name: 'ذکر شمار',
           description: 'اپلیکیشن موبایلی مینیمال و آفلاین با هویت بصری اسلامی برای شمارش معکوس تکرار اذکار و عبارات.',
           theme_color: '#0E6B66',
           background_color: '#F7F5F0',
