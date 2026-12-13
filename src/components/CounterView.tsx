@@ -380,7 +380,12 @@ export function CounterView({
                 : 'برای تکرار دوباره دکمه «شروع مجدد» را بزنید'
               : isPaused
                 ? 'برای شمارش دکمه «ادامه» را لمس کنید'
-                : 'با هر لمس یک واحد کم می‌شود'}
+                : 'با هر لمس یه واحد کم میشود'}
+          </span>
+          <span className={`relative mt-1 text-[11px] tracking-widest ${
+            isRunning ? 'text-teal-100/90' : 'text-zinc-400 dark:text-zinc-600'
+          }`}>
+            ENG.s.h.m
           </span>
         </button>
       </section>
