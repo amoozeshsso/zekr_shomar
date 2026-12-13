@@ -20,7 +20,6 @@ interface CounterViewProps {
   onTap: () => void;
   onTogglePause: () => void;
   onRestartActive: () => void;
-  onRestartAll: () => void;
   onEditSetup: () => void;
 }
 
@@ -46,7 +45,6 @@ export function CounterView({
   onTap,
   onTogglePause,
   onRestartActive,
-  onRestartAll,
   onEditSetup,
 }: CounterViewProps) {
   const [pulseKey, setPulseKey] = useState(0);
@@ -319,9 +317,7 @@ export function CounterView({
             type="button"
             onClick={() => {
               const confirmed = window.confirm(
-                allCompleted && items.length > 1
-                  ? 'همه شمارنده‌ها از ابتدا شروع شوند؟'
-                  : `شمارنده «${activeItem.phrase}» از ابتدا شروع شود؟`,
+                `شمارنده «${activeItem.phrase}» از ابتدا شروع شود؟`,
               );
               if (confirmed) onRestartActive();
             }}
