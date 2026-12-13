@@ -1,36 +1,45 @@
+import { Capacitor } from '@capacitor/core';
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import type { VibrationAvailability } from '../types/counter';
 
 const TAP_VIBRATION_MS = 100;
 const COMPLETE_VIBRATION_PATTERN = [140, 80, 140, 80, 260];
 
+function browserVibrate(pattern: number | number[]): boolean {
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;
+  try {
+    return navigator.vibrate(pattern);
+  } catch {
+    return false;
+  }
+}
+
 export function detectVibrationSupport(): VibrationAvailability {
-  if (typeof navigator === 'undefined') {
-    return 'unsupported';
-  }
-  if (typeof navigator.vibrate !== 'function') {
-    return 'unsupported';
-  }
-  return 'supported';
+  if (Capacitor.isNativePlatform()) return 'supported';
+  if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') return 'supported';
+  return 'unsupported';
 }
 
-export function triggerTapVibration(): boolean {
-  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') {
-    return false;
+export async function triggerTapVibration(): Promise<void> {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      await Haptics.impact({ style: ImpactStyle.Light });
+      return;
+    } catch {
+      // Fall back to the browser vibration API if native haptics is unavailable.
+    }
   }
-  try {
-    return Boolean(navigator.vibrate(TAP_VIBRATION_MS));
-  } catch {
-    return false;
-  }
+  browserVibrate(TAP_VIBRATION_MS);
 }
 
-export function triggerCompleteVibration(): boolean {
-  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') {
-    return false;
+export async function triggerCompleteVibration(): Promise<void> {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      await Haptics.notification({ type: NotificationType.Success });
+      return;
+    } catch {
+      // Fall back to the browser vibration API if native haptics is unavailable.
+    }
   }
-  try {
-    return Boolean(navigator.vibrate(COMPLETE_VIBRATION_PATTERN));
-  } catch {
-    return false;
-  }
+  browserVibrate(COMPLETE_VIBRATION_PATTERN);
 }
