@@ -279,39 +279,37 @@ export function CounterView({
       {/* Bottom Zone: Secondary Controls clearly separated above Giant Tap Button */}
       <section aria-label="کنترل‌های شمارش" className="w-full space-y-2.5 pb-1">
         <div className="grid grid-cols-2 gap-2.5">
-          {!allCompleted ? (
-            <button
-              type="button"
-              onClick={onTogglePause}
-              disabled={isCompleted}
-              className={`tap-target flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
-                isCompleted
-                  ? 'cursor-not-allowed border-stone-200/70 bg-stone-100 text-zinc-400 dark:border-slate-800/70 dark:bg-slate-900/40 dark:text-zinc-600'
-                  : 'border-stone-300/70 bg-[#FFFEFB] text-zinc-800 hover:bg-stone-100/80 active:scale-[0.985] dark:border-slate-800 dark:bg-[#121B1F] dark:text-zinc-200 dark:hover:bg-slate-800/70'
-              }`}
-            >
-              {isPaused ? (
-                <>
-                  <Play className="h-4 w-4 fill-current text-teal-700 dark:text-teal-400" aria-hidden="true" />
-                  <span>ادامه</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="h-4 w-4 text-zinc-600 dark:text-zinc-300" aria-hidden="true" />
-                  <span>توقف موقت</span>
-                </>
-              )}
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onEditSetup}
-              className="tap-target flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-stone-300/70 bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:bg-stone-100/80 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-teal-700 dark:border-slate-800 dark:bg-[#121B1F] dark:text-zinc-200 dark:hover:bg-slate-800/70"
-            >
-              <Edit3 className="h-4 w-4 text-teal-800 dark:text-amber-400" aria-hidden="true" />
-              <span>{items.length > 1 ? 'ویرایش عبارت‌ها و تعداد' : 'تغییر عبارت و تعداد'}</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onTogglePause}
+            disabled={isCompleted}
+            className={`tap-target flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+              isCompleted
+                ? 'cursor-not-allowed border-stone-200/70 bg-stone-100 text-zinc-400 dark:border-slate-800/70 dark:bg-slate-900/40 dark:text-zinc-600'
+                : 'border-stone-300/70 bg-[#FFFEFB] text-zinc-800 hover:bg-stone-100/80 active:scale-[0.985] dark:border-slate-800 dark:bg-[#121B1F] dark:text-zinc-200 dark:hover:bg-slate-800/70'
+            }`}
+          >
+            {isPaused ? (
+              <>
+                <Play className="h-4 w-4 fill-current text-teal-700 dark:text-teal-400" aria-hidden="true" />
+                <span>ادامه</span>
+              </>
+            ) : (
+              <>
+                <Pause className="h-4 w-4 text-zinc-600 dark:text-zinc-300" aria-hidden="true" />
+                <span>توقف موقت</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onEditSetup}
+            className="tap-target col-span-2 flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-stone-300/70 bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:bg-stone-100/80 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-teal-700 dark:border-slate-800 dark:bg-[#121B1F] dark:text-zinc-200 dark:hover:bg-slate-800/70"
+          >
+            <Edit3 className="h-4 w-4 text-teal-800 dark:text-amber-400" aria-hidden="true" />
+            <span>{items.length > 1 ? 'افزودن یا ویرایش عبارت‌ها' : 'افزودن یا ویرایش عبارت'}</span>
+          </button>
 
           <button
             type="button"
