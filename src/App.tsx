@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { Sun } from 'lucide-react';
+import { Sun, Vibrate, VolumeX } from 'lucide-react';
 import { CounterView } from './components/CounterView';
 import {
   CrescentStarIcon,
@@ -27,6 +27,8 @@ import {
   restoreSessionFromIndexedDB,
   saveSession,
   saveTheme,
+  loadVibrationEnabled,
+  saveVibrationEnabled,
 } from './utils/storage';
 import {
   detectVibrationSupport,
@@ -43,6 +45,7 @@ export default function App() {
     detectVibrationSupport(),
   );
   const [noticeDismissed, setNoticeDismissed] = useState(false);
+  const [vibrationEnabled, setVibrationEnabled] = useState<boolean>(() => loadVibrationEnabled());
 
   const sessionRef = useRef<MultiCounterSession>(session);
   const lastTapTimeRef = useRef<number>(0);
@@ -81,6 +84,14 @@ export default function App() {
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const handleToggleVibration = () => {
+    setVibrationEnabled((previous) => {
+      const next = !previous;
+      saveVibrationEnabled(next);
+      return next;
+    });
   };
 
   const handleStart = (draftItems: Array<{ id: string; phrase: string; total: number }>) => {
@@ -145,9 +156,11 @@ export default function App() {
     const isNowComplete = nextRemaining === 0;
 
     // Trigger vibration directly inside the user tap event handler
-    const didVibrate = isNowComplete
-      ? triggerCompleteVibration()
-      : triggerTapVibration();
+    const didVibrate = vibrationEnabled
+      ? isNowComplete
+        ? triggerCompleteVibration()
+        : triggerTapVibration()
+      : true;
 
     if (!didVibrate) {
       setVibrationAvailability('unsupported');
@@ -262,12 +275,24 @@ export default function App() {
           <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
             <RubElHizbIcon className="h-6 w-6 shrink-0 text-teal-800 dark:text-amber-400/90" />
             <span className="font-phrase text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-              تکرارشمار
+              ذکر شمار
             </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton />
+
+            <button
+              type="button"
+              onClick={handleToggleVibration}
+              aria-label={vibrationEnabled ? 'غیرفعال کردن لرزش' : 'فعال کردن لرزش'}
+              aria-pressed={vibrationEnabled}
+              title={vibrationEnabled ? 'لرزش فعال است' : 'لرزش غیرفعال است'}
+              className="tap-target flex h-11 min-w-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-stone-300/70 bg-[#FFFEFB] px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-stone-100/80 focus-visible:outline-2 focus-visible:outline-teal-700 dark:border-slate-800 dark:bg-[#121B1F] dark:text-zinc-200 dark:hover:bg-slate-800/70"
+            >
+              {vibrationEnabled ? <Vibrate className="h-4 w-4 text-teal-800 dark:text-teal-400" aria-hidden="true" /> : <VolumeX className="h-4 w-4 text-zinc-500" aria-hidden="true" />}
+              <span>{vibrationEnabled ? 'لرزش روشن' : 'لرزش خاموش'}</span>
+            </button>
 
             <button
               type="button"
