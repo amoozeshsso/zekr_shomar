@@ -10,6 +10,7 @@ import {
 const SESSION_STORAGE_KEY = 'tekrarshomar_session_v2';
 const LEGACY_SESSION_KEY = 'tekrarshomar_session_v1';
 const THEME_STORAGE_KEY = 'tekrarshomar_theme_v1';
+const VIBRATION_STORAGE_KEY = 'zekrshomar_vibration_enabled_v1';
 
 const IDB_NAME = 'tekrarshomar_db';
 const IDB_VERSION = 1;
@@ -274,5 +275,24 @@ export function saveTheme(theme: ThemeMode): void {
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     // Ignore
+  }
+}
+
+
+export function loadVibrationEnabled(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    return window.localStorage.getItem(VIBRATION_STORAGE_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
+export function saveVibrationEnabled(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(VIBRATION_STORAGE_KEY, String(enabled));
+  } catch {
+    // Ignore storage errors
   }
 }
